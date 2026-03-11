@@ -1,0 +1,685 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>P3 Math WA1 Variant Practice</title>
+  <style>
+    :root{
+      --bg:#f4f8ff;
+      --card:#ffffff;
+      --ink:#16324f;
+      --muted:#5d7087;
+      --line:#d6e3f2;
+      --blue:#2f7df6;
+      --green:#17a668;
+      --red:#d14f4f;
+      --gold:#f6b73c;
+      --soft:#eef5ff;
+      --shadow:0 12px 28px rgba(22,50,79,.10);
+      --radius:20px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at top left, #ffffff 0%, #f7fbff 30%, #eef5ff 100%);
+    }
+    .wrap{
+      max-width:1100px;
+      margin:0 auto;
+      padding:20px 16px 36px;
+    }
+    .hero{
+      background:linear-gradient(135deg, #eaf3ff 0%, #ffffff 65%);
+      border:1px solid var(--line);
+      border-radius:28px;
+      box-shadow:var(--shadow);
+      padding:20px;
+      margin-bottom:18px;
+    }
+    h1{
+      margin:0 0 8px;
+      font-size:clamp(1.6rem, 2.8vw, 2.4rem);
+    }
+    .subtitle{
+      color:var(--muted);
+      margin:0;
+      line-height:1.5;
+    }
+    .toolbar{
+      position:sticky;
+      top:0;
+      z-index:10;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      align-items:center;
+      justify-content:space-between;
+      background:rgba(244,248,255,.92);
+      backdrop-filter: blur(8px);
+      padding:12px 0 14px;
+    }
+    .btns{display:flex; flex-wrap:wrap; gap:10px}
+    button{
+      border:none;
+      border-radius:999px;
+      padding:12px 18px;
+      font-size:1rem;
+      font-weight:700;
+      cursor:pointer;
+      box-shadow:var(--shadow);
+    }
+    .primary{background:var(--blue); color:#fff}
+    .secondary{background:#fff; color:var(--ink); border:1px solid var(--line)}
+    .accent{background:var(--gold); color:#3d2a00}
+    .scorebox{
+      min-width:220px;
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:12px 16px;
+      box-shadow:var(--shadow);
+      font-weight:700;
+    }
+    .section{
+      margin-top:16px;
+      margin-bottom:8px;
+      font-size:1.3rem;
+      font-weight:800;
+    }
+    .section-note{
+      color:var(--muted);
+      margin-bottom:14px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));
+      gap:14px;
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:18px;
+    }
+    .qhead{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:flex-start;
+      margin-bottom:10px;
+    }
+    .qnum{
+      font-weight:800;
+      font-size:1.04rem;
+    }
+    .mark{
+      background:var(--soft);
+      border:1px solid var(--line);
+      border-radius:999px;
+      padding:4px 10px;
+      font-size:.92rem;
+      white-space:nowrap;
+    }
+    .qtext{
+      line-height:1.55;
+      margin-bottom:12px;
+    }
+    .options{
+      display:grid;
+      gap:10px;
+    }
+    label.option{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      padding:10px 12px;
+      border:1px solid var(--line);
+      border-radius:14px;
+      background:#fbfdff;
+      cursor:pointer;
+    }
+    input[type="text"]{
+      width:100%;
+      padding:12px 14px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      font-size:1rem;
+      color:var(--ink);
+      background:#fff;
+    }
+    .hint{
+      color:var(--muted);
+      font-size:.92rem;
+      margin-top:8px;
+    }
+    .feedback{
+      margin-top:12px;
+      padding:10px 12px;
+      border-radius:14px;
+      font-weight:700;
+      display:none;
+    }
+    .ok{display:block; background:#ebfff4; border:1px solid #b9efd0; color:#0b7a47;}
+    .bad{display:block; background:#fff1f1; border:1px solid #f0c2c2; color:#af2c2c;}
+    .answer-panel{
+      margin-top:18px;
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:22px;
+      box-shadow:var(--shadow);
+      padding:18px;
+      display:none;
+    }
+    .answer-panel h3{
+      margin:0 0 10px;
+    }
+    .answer-list{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
+      gap:10px;
+      color:var(--ink);
+    }
+    .answer-item{
+      background:#f8fbff;
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:10px 12px;
+      line-height:1.45;
+    }
+    .footer{
+      margin-top:22px;
+      text-align:center;
+      color:var(--muted);
+      font-size:.95rem;
+    }
+    @media (max-width:700px){
+      .toolbar{position:static}
+      .qhead{flex-direction:column; align-items:flex-start}
+      .scorebox{width:100%}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <h1>P3 Math WA1 Variant Practice</h1>
+      <p class="subtitle">
+        This practice paper uses the same tested concepts as your WA1 paper, but all questions are fresh variants.
+        Click <strong>New Variant Paper</strong> anytime for a new set.
+      </p>
+    </div>
+
+    <div class="toolbar">
+      <div class="btns">
+        <button class="primary" id="checkBtn">Check Answers</button>
+        <button class="secondary" id="showBtn">Show Answers</button>
+        <button class="accent" id="newBtn">New Variant Paper</button>
+      </div>
+      <div class="scorebox" id="scoreBox">Score: 0 / 20</div>
+    </div>
+
+    <div class="section">Section A</div>
+    <div class="section-note">Questions 1 to 4 are multiple-choice questions. Total: 6 marks.</div>
+    <div class="grid" id="sectionA"></div>
+
+    <div class="section">Section B</div>
+    <div class="section-note">Questions 5 to 10 require written answers. Total: 14 marks.</div>
+    <div class="grid" id="sectionB"></div>
+
+    <div class="answer-panel" id="answerPanel">
+      <h3>Answer Key</h3>
+      <div class="answer-list" id="answerList"></div>
+    </div>
+
+    <div class="footer">Designed by Lim Kim Sze © 2026</div>
+  </div>
+
+  <script>
+    const state = { questions: [] };
+
+    function randInt(min, max){
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function shuffle(arr){
+      const a = arr.slice();
+      for(let i = a.length - 1; i > 0; i--){
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function pickDifferent(base, min, max){
+      let n;
+      do { n = randInt(min, max); } while(n === base);
+      return n;
+    }
+
+    function money(n){
+      return "$" + Number(n).toFixed(2);
+    }
+
+    function commas(n){
+      return Number(n).toLocaleString("en-SG");
+    }
+
+    function onesWord(n){
+      return ["zero","one","two","three","four","five","six","seven","eight","nine"][n];
+    }
+
+    function underTwenty(n){
+      return ["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"][n];
+    }
+
+    function tensWord(n){
+      return ["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"][n];
+    }
+
+    function twoDigitWords(n){
+      if(n < 20) return underTwenty(n);
+      const t = Math.floor(n/10), o = n % 10;
+      return o === 0 ? tensWord(t) : tensWord(t) + "-" + onesWord(o);
+    }
+
+    function numberToWords(n){
+      const th = Math.floor(n / 1000);
+      const rem = n % 1000;
+      const h = Math.floor(rem / 100);
+      const last = rem % 100;
+      const parts = [];
+      if(th) parts.push(onesWord(th) + " thousand");
+      if(h) parts.push(onesWord(h) + " hundred");
+      if(last) parts.push(twoDigitWords(last));
+      return parts.join(", ");
+    }
+
+    function normalizeText(s){
+      return String(s).trim().toLowerCase().replace(/\s+/g, " ");
+    }
+
+    function normalizeNumeric(s){
+      return String(s).trim().replace(/\$/g,"").replace(/,/g,"").replace(/\s+/g,"");
+    }
+
+    function createMCQ(q){
+      return `
+        <div class="card" id="card-${q.id}">
+          <div class="qhead">
+            <div class="qnum">${q.label}</div>
+            <div class="mark">${q.marks} mark${q.marks>1?'s':''}</div>
+          </div>
+          <div class="qtext">${q.text}</div>
+          <div class="options">
+            ${q.options.map((opt, idx) => `
+              <label class="option">
+                <input type="radio" name="${q.id}" value="${idx}">
+                <span>${opt}</span>
+              </label>
+            `).join("")}
+          </div>
+          <div class="feedback" id="fb-${q.id}"></div>
+        </div>
+      `;
+    }
+
+    function createInput(q){
+      return `
+        <div class="card" id="card-${q.id}">
+          <div class="qhead">
+            <div class="qnum">${q.label}</div>
+            <div class="mark">${q.marks} mark${q.marks>1?'s':''}</div>
+          </div>
+          <div class="qtext">${q.text}</div>
+          <input type="text" id="${q.id}" placeholder="${q.placeholder || 'Type your answer here'}">
+          ${q.hint ? `<div class="hint">${q.hint}</div>` : ""}
+          <div class="feedback" id="fb-${q.id}"></div>
+        </div>
+      `;
+    }
+
+    function buildPaper(){
+      const qs = [];
+      let qNo = 1;
+
+      // Q1 expanded form to numeral
+      {
+        const th = randInt(2, 8);
+        const h = randInt(1, 9);
+        const t = randInt(1, 9);
+        const o = randInt(1, 9);
+        const correct = th*1000 + h*100 + t*10 + o;
+        const distractors = shuffle([
+          th*1000 + t*100 + h*10 + o,
+          th*1000 + h*100 + o*10 + t,
+          h*1000 + th*100 + t*10 + o
+        ]);
+        const options = shuffle([commas(correct), ...distractors.map(commas)]);
+        qs.push({
+          id:"q1", type:"mcq", label:`1. Which numeral is represented by ${th*1000} + ${h*100} + ${t*10} + ${o}?`,
+          text:"",
+          options,
+          correctIndex: options.indexOf(commas(correct)),
+          answerText: commas(correct),
+          marks:1
+        });
+        qs[qs.length-1].text = qs[qs.length-1].label;
+        qs[qs.length-1].label = "1.";
+      }
+
+      // Q2 place value
+      {
+        const digits = shuffle([1,2,3,4,5,6,7,8,9]).slice(0,4);
+        const num = digits[0]*1000 + digits[1]*100 + digits[2]*10 + digits[3];
+        const idx = randInt(0,3);
+        const placeNames = ["thousands","hundreds","tens","ones"];
+        const digit = digits[idx];
+        const correct = placeNames[idx];
+        const options = shuffle(placeNames);
+        qs.push({
+          id:"q2", type:"mcq", label:"2.",
+          text:`In ${commas(num)}, the digit ${digit} is in the ______ place.`,
+          options,
+          correctIndex: options.indexOf(correct),
+          answerText: correct,
+          marks:1
+        });
+      }
+
+      // Q3 number pattern
+      {
+        const start = randInt(140, 360);
+        const a = randInt(10, 25);
+        const b = randInt(10, 25);
+        const seq = [start];
+        for(let i=1;i<9;i++){
+          seq.push(seq[i-1] + (i % 2 === 1 ? a : b));
+        }
+        const missingIndex = 6;
+        const correct = seq[missingIndex];
+        const shown = seq.map((v,i)=> i===missingIndex ? "_______" : commas(v)).join(", ");
+        const options = shuffle([correct, correct-5, correct+5, correct+10].map(commas));
+        qs.push({
+          id:"q3", type:"mcq", label:"3.",
+          text:`Complete the number pattern.<br><br>${shown}`,
+          options,
+          correctIndex: options.indexOf(commas(correct)),
+          answerText: commas(correct),
+          marks:2
+        });
+      }
+
+      // Q4 money to make 100
+      {
+        const amount = (randInt(1120, 8930) / 100);
+        const need = (100 - amount).toFixed(2);
+        const options = shuffle([
+          money(need),
+          money((parseFloat(need)+1).toFixed(2)),
+          money((parseFloat(need)-1).toFixed(2)),
+          money((parseFloat(need)+10).toFixed(2))
+        ]);
+        qs.push({
+          id:"q4", type:"mcq", label:"4.",
+          text:`Find the missing amount that makes ${money(100)}.<br><br>__________ and ${money(amount)} make ${money(100)}.`,
+          options,
+          correctIndex: options.indexOf(money(need)),
+          answerText: money(need),
+          marks:2
+        });
+      }
+
+      // Q5a write in numerals
+      {
+        const n = randInt(2104, 9876);
+        qs.push({
+          id:"q5a", type:"input", label:"5(a).",
+          text:`Write <strong>${numberToWords(n)}</strong> in numerals.`,
+          correct:n.toString(),
+          answerText: commas(n),
+          marks:1,
+          placeholder:"e.g. 4321"
+        });
+      }
+
+      // Q5b value of digit
+      {
+        const digits = shuffle([1,2,3,4,5,6,7,8,9]).slice(0,4);
+        const n = digits[0]*1000 + digits[1]*100 + digits[2]*10 + digits[3];
+        const idx = randInt(0,3);
+        const placeValues = [1000,100,10,1];
+        const digit = digits[idx];
+        const value = digit * placeValues[idx];
+        qs.push({
+          id:"q5b", type:"input", label:"5(b).",
+          text:`What is the value of the digit <strong>${digit}</strong> in ${commas(n)}?`,
+          correct:value.toString(),
+          answerText: commas(value),
+          marks:1,
+          placeholder:"Type a number"
+        });
+      }
+
+      // Q6a compare
+      {
+        let a = randInt(3000, 8999);
+        let b = randInt(3000, 8999);
+        while(a === b) b = randInt(3000, 8999);
+        qs.push({
+          id:"q6a", type:"input", label:"6(a).",
+          text:`Compare the numbers: ${commas(a)} □ ${commas(b)}<br>Fill in the box with <strong>&lt;</strong> or <strong>&gt;</strong>.`,
+          correct:a > b ? ">" : "<",
+          answerText: a > b ? ">" : "<",
+          marks:1,
+          placeholder:"Type < or >"
+        });
+      }
+
+      // Q6b arrange
+      {
+        const nums = shuffle([randInt(2200, 2899), randInt(3200, 3899), randInt(4200, 4899)]);
+        const sorted = nums.slice().sort((x,y)=> x-y);
+        qs.push({
+          id:"q6b", type:"input", label:"6(b).",
+          text:`Arrange these numbers from the <strong>smallest to the greatest</strong>:<br><br>${nums.map(commas).join(", ")}`,
+          correct:sorted.join(","),
+          answerText: sorted.map(commas).join(", "),
+          marks:1,
+          placeholder:"e.g. 2345, 2453, 2543",
+          hint:"Separate the numbers with commas."
+        });
+      }
+
+      // Q7a addition
+      {
+        const a = randInt(1200, 6999);
+        const b = randInt(120, 899);
+        qs.push({
+          id:"q7a", type:"input", label:"7(a).",
+          text:`${commas(a)} + ${commas(b)} = __________`,
+          correct:(a+b).toString(),
+          answerText: commas(a+b),
+          marks:1,
+          placeholder:"Type the sum"
+        });
+      }
+
+      // Q7b sum of two 4-digit numbers
+      {
+        const a = randInt(2000, 6999);
+        const b = randInt(1000, 2999);
+        qs.push({
+          id:"q7b", type:"input", label:"7(b).",
+          text:`Find the sum of ${commas(a)} and ${commas(b)}.`,
+          correct:(a+b).toString(),
+          answerText: commas(a+b),
+          marks:1,
+          placeholder:"Type the sum"
+        });
+      }
+
+      // Q8a missing addend
+      {
+        const missing = randInt(110, 699);
+        const addend = randInt(35, 280);
+        const total = missing + addend;
+        qs.push({
+          id:"q8a", type:"input", label:"8(a).",
+          text:`__________ + ${addend} = ${total}`,
+          correct:missing.toString(),
+          answerText: commas(missing),
+          marks:1,
+          placeholder:"Type the missing number"
+        });
+      }
+
+      // Q8b difference
+      {
+        const small = randInt(1200, 4200);
+        const diff = randInt(200, 1800);
+        const big = small + diff;
+        qs.push({
+          id:"q8b", type:"input", label:"8(b).",
+          text:`Find the difference between ${commas(big)} and ${commas(small)}.`,
+          correct:diff.toString(),
+          answerText: commas(diff),
+          marks:1,
+          placeholder:"Type the difference"
+        });
+      }
+
+      // Q9 money cost from payment and change
+      {
+        const cost = (randInt(455, 3875) / 100);
+        const payChoices = [10,20,50];
+        let pay = payChoices.find(v => v > cost + 1);
+        if(!pay) pay = 50;
+        const change = (pay - cost).toFixed(2);
+        const item = shuffle(["storybook", "toy robot", "pencil case", "board game", "water bottle"])[0];
+        const name = shuffle(["Aiman", "Jia En", "Nurul", "Ben", "Siti"])[0];
+        qs.push({
+          id:"q9", type:"input", label:"9.",
+          text:`${name} bought a ${item}. ${name} paid the cashier ${money(pay)} and received ${money(change)} in change.<br><br>How much did the ${item} cost?`,
+          correct:cost.toFixed(2),
+          answerText: money(cost),
+          marks:2,
+          placeholder:"e.g. 12.45",
+          hint:"You may type the answer with or without the dollar sign."
+        });
+      }
+
+      // Q10 monthly spending
+      {
+        const jan = (randInt(13540, 38990) / 100);
+        const feb = (randInt(11220, 32990) / 100);
+        const m1 = shuffle(["March", "April", "May", "June"])[0];
+        const m2 = shuffle(["July", "August", "September", "October"])[0];
+        qs.push({
+          id:"q10a", type:"input", label:"10(a).",
+          text:`Mina spent ${money(jan)} in ${m1}. She spent ${money(feb)} in ${m2}.<br><br>How much more did she spend in ${jan > feb ? m1 : m2} than in ${jan > feb ? m2 : m1}?`,
+          correct:Math.abs(jan - feb).toFixed(2),
+          answerText: money(Math.abs(jan - feb).toFixed(2)),
+          marks:2,
+          placeholder:"e.g. 45.60",
+          hint:"You may type the answer with or without the dollar sign."
+        });
+        qs.push({
+          id:"q10b", type:"input", label:"10(b).",
+          text:`How much did she spend in both months altogether?`,
+          correct:(jan + feb).toFixed(2),
+          answerText: money((jan + feb).toFixed(2)),
+          marks:2,
+          placeholder:"e.g. 351.40",
+          hint:"You may type the answer with or without the dollar sign."
+        });
+      }
+
+      state.questions = qs;
+      renderPaper();
+      document.getElementById("scoreBox").textContent = "Score: 0 / 20";
+      document.getElementById("answerPanel").style.display = "none";
+      document.getElementById("answerList").innerHTML = "";
+    }
+
+    function renderPaper(){
+      const secA = document.getElementById("sectionA");
+      const secB = document.getElementById("sectionB");
+      secA.innerHTML = "";
+      secB.innerHTML = "";
+
+      state.questions.forEach(q => {
+        const html = q.type === "mcq" ? createMCQ(q) : createInput(q);
+        if(["q1","q2","q3","q4"].includes(q.id)) secA.insertAdjacentHTML("beforeend", html);
+        else secB.insertAdjacentHTML("beforeend", html);
+      });
+    }
+
+    function evaluate(q){
+      if(q.type === "mcq"){
+        const chosen = document.querySelector(`input[name="${q.id}"]:checked`);
+        const correct = chosen && Number(chosen.value) === q.correctIndex;
+        return { correct, given: chosen ? q.options[Number(chosen.value)] : "" };
+      }
+
+      const raw = document.getElementById(q.id).value;
+      if(q.id === "q6a"){
+        const ans = normalizeText(raw);
+        return { correct: ans === q.correct, given: raw };
+      }
+
+      if(q.id === "q6b"){
+        const ans = raw.split(",").map(x => normalizeNumeric(x)).filter(Boolean).join(",");
+        return { correct: ans === q.correct, given: raw };
+      }
+
+      if(["q9","q10a","q10b"].includes(q.id)){
+        const ans = normalizeNumeric(raw);
+        return { correct: Number(ans).toFixed(2) === q.correct, given: raw };
+      }
+
+      const ans = normalizeNumeric(raw);
+      return { correct: ans === q.correct, given: raw };
+    }
+
+    function showFeedback(q, isCorrect){
+      const fb = document.getElementById(`fb-${q.id}`);
+      fb.className = "feedback " + (isCorrect ? "ok" : "bad");
+      fb.textContent = isCorrect
+        ? `Correct! (+${q.marks})`
+        : `Not yet. Correct answer: ${q.answerText}`;
+    }
+
+    function checkAnswers(){
+      let score = 0;
+      state.questions.forEach(q => {
+        const result = evaluate(q);
+        if(result.correct) score += q.marks;
+        showFeedback(q, result.correct);
+      });
+      document.getElementById("scoreBox").textContent = `Score: ${score} / 20`;
+    }
+
+    function showAnswers(){
+      const panel = document.getElementById("answerPanel");
+      const list = document.getElementById("answerList");
+      list.innerHTML = state.questions.map(q => `
+        <div class="answer-item"><strong>${q.label}</strong> ${q.answerText}</div>
+      `).join("");
+      panel.style.display = "block";
+      panel.scrollIntoView({behavior:"smooth", block:"nearest"});
+    }
+
+    document.getElementById("checkBtn").addEventListener("click", checkAnswers);
+    document.getElementById("showBtn").addEventListener("click", showAnswers);
+    document.getElementById("newBtn").addEventListener("click", buildPaper);
+
+    buildPaper();
+  </script>
+</body>
+</html>
